@@ -1,0 +1,709 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and role profile for Admin, Faculty, and Student users.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "faculty", "student"]
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "mobile": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "rollNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "academicYear": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "division": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "designation": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "emailNotifications": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "role", "department", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted allowlist record for designated system administrators.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "College student directory record managed by administrators.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "rollNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "mobile": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "academicYear": {
+          "type": "string",
+          "enum": ["First Year", "Second Year", "Third Year", "Final Year"]
+        },
+        "division": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "rollNumber", "email", "mobile", "department", "academicYear", "division", "createdAt", "updatedAt"]
+    },
+    "FacultyRecord": {
+      "title": "FacultyRecord",
+      "description": "Faculty coordinator directory record.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "employeeId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "mobile": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "designation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "employeeId", "email", "department", "designation", "createdAt", "updatedAt"]
+    },
+    "CollegeEvent": {
+      "title": "CollegeEvent",
+      "description": "College event metadata, capacity, schedule, and attendance hash without PII.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Technical Events",
+            "Cultural Events",
+            "Sports Events",
+            "Workshops",
+            "Seminars",
+            "Hackathons",
+            "College Festivals"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "startTime": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "endTime": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "posterUrl": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "maxCapacity": {
+          "type": "number"
+        },
+        "registeredCount": {
+          "type": "number"
+        },
+        "presentCount": {
+          "type": "number"
+        },
+        "coordinatorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "coordinatorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "coordinatorDepartment": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["upcoming", "ongoing", "completed", "cancelled"]
+        },
+        "attendanceCodeHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "requireGeofence": {
+          "type": "boolean"
+        },
+        "venueLat": {
+          "type": "number"
+        },
+        "venueLng": {
+          "type": "number"
+        },
+        "geofenceRadiusMeters": {
+          "type": "number"
+        },
+        "autoRotateSeconds": {
+          "type": "number"
+        },
+        "codeExpiresAt": {
+          "type": "number"
+        },
+        "attendanceClosed": {
+          "type": "boolean"
+        },
+        "finalized": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "description",
+        "date",
+        "startTime",
+        "endTime",
+        "venue",
+        "maxCapacity",
+        "registeredCount",
+        "presentCount",
+        "coordinatorId",
+        "coordinatorName",
+        "status",
+        "attendanceCodeHash",
+        "featured",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EventCodeSecret": {
+      "title": "EventCodeSecret",
+      "description": "Faculty and Admin restricted attendance code and QR payload token for an event.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "attendanceCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["eventId", "attendanceCode", "updatedBy", "updatedAt"]
+    },
+    "EventRegistration": {
+      "title": "EventRegistration",
+      "description": "Student registration record keyed by eventId_studentUid to prevent duplicates.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "eventDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "eventVenue": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "eventCategory": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "studentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "studentEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "rollNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "academicYear": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "division": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "status": {
+          "type": "string",
+          "enum": ["registered", "cancelled"]
+        },
+        "registeredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eventId",
+        "eventTitle",
+        "eventDate",
+        "eventVenue",
+        "eventCategory",
+        "studentUid",
+        "studentName",
+        "studentEmail",
+        "rollNumber",
+        "department",
+        "status",
+        "registeredAt",
+        "updatedAt"
+      ]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Verified event attendance record keyed by eventId_istuNo.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "eventDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "studentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "rollNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "academicYear": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "status": {
+          "type": "string",
+          "enum": ["present", "absent"]
+        },
+        "method": {
+          "type": "string",
+          "enum": ["qr", "code", "manual"]
+        },
+        "verificationNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "verifiedDistanceMeters": {
+          "type": "number"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "finalized": {
+          "type": "boolean"
+        },
+        "markedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "markedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eventId",
+        "eventTitle",
+        "eventDate",
+        "studentUid",
+        "studentName",
+        "rollNumber",
+        "department",
+        "status",
+        "method",
+        "markedBy",
+        "markedAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "System notification for event announcements, registrations, reminders, cancellations, and attendance.",
+      "type": "object",
+      "properties": {
+        "recipientUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "targetRole": {
+          "type": "string",
+          "enum": ["all", "student", "faculty", "admin", "user"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "type": {
+          "type": "string",
+          "enum": ["announcement", "registration", "reminder", "cancellation", "attendance"]
+        },
+        "eventId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["recipientUid", "targetRole", "title", "message", "type", "isRead", "createdBy", "createdAt"]
+    },
+    "NotificationReadReceipt": {
+      "title": "NotificationReadReceipt",
+      "description": "Per-user read receipt for broadcast notifications.",
+      "type": "object",
+      "properties": {
+        "notificationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "readAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["notificationId", "userUid", "readAt"]
+    },
+    "CollegeSettings": {
+      "title": "CollegeSettings",
+      "description": "Institution branding, contact information, and attendance policy configuration.",
+      "type": "object",
+      "properties": {
+        "collegeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "academicSession": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "contactEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "contactPhone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "campusAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "enableQrAttendance": {
+          "type": "boolean"
+        },
+        "enableCodeAttendance": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["collegeName", "academicSession", "contactEmail", "contactPhone", "campusAddress", "enableQrAttendance", "enableCodeAttendance", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles containing role and PII; readable only by owner or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role grants; managed only by existing administrators."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Student directory records; readable by admin, faculty, or the matched student."
+    },
+    "/faculty/{facultyId}": {
+      "schema": { "$ref": "#/entities/FacultyRecord" },
+      "description": "Faculty directory records; readable by admin, faculty, or the matched faculty member."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/CollegeEvent" },
+      "description": "Publicly browsable college event metadata without PII or plain attendance codes."
+    },
+    "/eventCodes/{eventId}": {
+      "schema": { "$ref": "#/entities/EventCodeSecret" },
+      "description": "Plain attendance codes and QR secrets restricted strictly to admin and faculty."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/EventRegistration" },
+      "description": "Student event registrations keyed as eventId_studentUid."
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Event attendance records keyed as eventId_istuNo to prevent duplicates."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Personal and broadcast notifications for students, faculty, and admins."
+    },
+    "/notificationReads/{receiptId}": {
+      "schema": { "$ref": "#/entities/NotificationReadReceipt" },
+      "description": "Per-user read receipts for broadcast notifications keyed as notificationId_userUid."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/CollegeSettings" },
+      "description": "Institution settings and contact details readable publicly and writable by admins."
+    }
+  }
+}

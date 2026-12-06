@@ -1,0 +1,6 @@
+{
+  "name": "College Event Attendance Management System",
+  "description": "Manage college events, simplify student registrations, and track event attendance digitally with QR codes, unique check-in codes, manual rosters, and exportable reports.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
